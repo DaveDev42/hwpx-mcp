@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hwpx-mcp"
+version = "0.1.0"
+description = "MCP server for reading, editing, and creating HWPX documents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["hwpx", "mcp", "hancom", "hangul"]
+dependencies = [
+    "mcp>=1.0",
+    "python-hwpx>=2.8",
+]
+
+[project.scripts]
+hwpx-mcp = "hwpx_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hwpx_mcp"]
